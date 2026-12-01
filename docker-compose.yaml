@@ -1,0 +1,17 @@
+services:
+  # SQL Server service to practice pulling data from a database.
+  sql-server:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    container_name: sql2022
+    ports: 
+      - "${ENTRY_PORT}:1433"
+    environment:
+      MSSQL_SA_PASSWORD: ${DB_ENTRY}
+      ACCEPT_EULA: "Y"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  mssql_data:
