@@ -1,0 +1,5 @@
+{
+  "terminal.integrated.env.osx": {
+    "PATH": "${env:PATH}:/opt/homebrew/opt/mssql-tools18/bin"
+  }
+}

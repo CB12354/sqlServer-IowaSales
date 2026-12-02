@@ -12,10 +12,13 @@ Steps:
   - `brew tap microsoft/mssql-release https://github.com/Microsoft/homebrew-mssql-release`
   - `brew trust microsoft/mssql-release`
   - `HOMEBREW_EULA_ACCEPT=Y brew install msodbcsql18 mssql-tools18`
+- Added SQL tools to system path
   - `echo 'export PATH="$PATH:/opt/homebrew/opt/mssql-tools18/bin"' >> ~/.zshrc`
   - `source ~/.zshrc`
-- Connected through terminal to database under user sa (system admin)
+- Added [settings.json](../settings_templates/settings.json) file to .vscode folder to add SQL tools to VSCode path, restarted VSCode from repo folder
+- Connected through base terminal to database under user sa (system admin)
   - `sqlcmd -U sa -P "PASSWORD_HERE" -C`
+- Tested with `SELECT @@VERSION;`, then `GO`
 
 Install Errors:  
 After `sqlcmd` with server not running:
@@ -38,12 +41,9 @@ After `sqlcmd -C`:
 Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : SSPI Provider:  The operation or option is not available.
 Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Cannot generate SSPI context.
 
-Some of the `sqlcmd` flags, like `-?`, only appear to work in `bash` instead of `zsh`.
+Cause: Some of the `sqlcmd` flags, like `-?`, only appear to work in `bash` instead of `zsh`.
 
 After `bash`, then `sqlcmd -P "PASSWORD_HERE" -C`:
 Sqlcmd: Error: Microsoft ODBC Driver 18 for SQL Server : Login failed for user 'cameronberryman'..
 
-Connection was successful with this command:
-```bash
-sqlcmd -U sa -P "PASSWORD_HERE" -C
-```
+Cause: Missing username
